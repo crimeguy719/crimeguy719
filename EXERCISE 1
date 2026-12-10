@@ -1,3 +1,6 @@
+DDL COMMANDS
+
+
 CODING
 1. CREATE 
 SQL> CREATE TABLE Student (sno NUMBER (3), sname CHAR (10), class CHAR (5));
