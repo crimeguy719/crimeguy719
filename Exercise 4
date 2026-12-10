@@ -1,3 +1,8 @@
+Topic : SET OPERATION
+
+
+CODING
+
 Table Creation: Table Name: customers
 
 SQL> create table customers ( customer_id int primary key, name varchar(50),   city varchar(50));
