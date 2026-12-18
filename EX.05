@@ -1,0 +1,10 @@
+I. Filter for Web Traffic
+http
+II. Filter for Specific IP Address
+ip.addr == 192.168.1.5
+III. Filter for TCP Port
+tcp.port == 80
+IV. Filter for DNS Queries
+dns
+V. Filter by Request Method
+http.request.method == "POST" 
