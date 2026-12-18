@@ -83,3 +83,32 @@ Session: ' + session);
  </script>
 </body>
 </html> 
+II. The Tampermonkey Injection Script
+JavaScript
+// ==UserScript==
+// @name Session Impersonation
+// @namespace http://tampermonkey.net/
+// @version 1.1
+// @description Add session impersonation buttons
+// @author You
+// @match file:///home/kali/Desktop/lab/index.html
+// @match http://*/index.html
+// @match https://*/index.html 
+// @grant none
+// ==/UserScript==
+(function() {
+ 'use strict';
+ const panel = document.createElement('div');
+ panel.innerHTML = `
+ <div style="position:fixed; top:10px; right:10px; background:black; color:white;
+padding:10px; border-radius:5px;">
+ <h3>Impersonate Session</h3>
+ <button onclick="localStorage.setItem('session', 'ADMIN123')">Admin</button>
+ <button onclick="localStorage.setItem('session', 'USER-123')">User1</button>
+ <button onclick="alert('Session: ' +
+localStorage.getItem('session'))">Check</button>
+ </div>
+ `;
+ document.body.appendChild(panel);
+ console.log('Session Impersonation script loaded!');
+})();
