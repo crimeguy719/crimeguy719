@@ -1,0 +1,85 @@
+I. The Target Web Page (index.html)
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+ <title>Session Impersonation Demo</title>
+</head>
+<body>
+ <h1>Session Demo</h1>
+
+ <div id="login">
+ <p>Test Users:</p>
+ <ul>
+ <li>admin / admin123 (session: ADMIN-123)</li>
+ <li>user1 / user123 (session: USER-123)</li>
+ </ul>
+
+ <input type="text" id="username" placeholder="Username">
+ <input type="password" id="password" placeholder="Password">
+ <button onclick="login()">Login</button>
+ </div>
+
+ <div id="user" style="display:none;">
+ <p>Welcome <span id="userDisplay"></span>!</p>
+ <p>Your session: <span id="sessionDisplay"></span></p> 
+<button onclick="checkSession()">Check Session</button>
+ <button onclick="logout()">Logout</button>
+ </div>
+ <p id="result"></p>
+ <script>
+ const sessions = {
+ 'ADMIN-123': { user: 'admin', role: 'admin' },
+ 'USER-123': { user: 'user1', role: 'user' }
+ };
+ function login() {
+ const user = document.getElementById('username').value;
+ const pass = document.getElementById('password').value;
+
+ if (user === 'admin' && pass === 'admin123') {
+ localStorage.setItem('session', 'ADMIN-123');
+ showUser('admin', 'ADMIN-123');
+ showResult('Logged in! Session: ADMIN-123');
+ } else if (user === 'user1' && pass === 'user123') {
+ localStorage.setItem('session', 'USER-123');
+ showUser('user1', 'USER-123');
+ showResult('Logged in! Session: USER-123');
+ } else {
+ showResult('Wrong password!');
+ } 
+}
+ function showUser(username, session) {
+ document.getElementById('login').style.display = 'none';
+ document.getElementById('user').style.display = 'block';
+ document.getElementById('userDisplay').textContent = username;
+ document.getElementById('sessionDisplay').textContent = session;
+ }
+ function checkSession() {
+ const session = localStorage.getItem('session');
+ const data = sessions[session];
+ if (data) {
+ showResult('Session valid! User: ' + data.user + ', Role: ' + data.role + ',
+Session: ' + session);
+ } else {
+ showResult('Invalid session: ' + session);
+ }
+ }
+ function logout() {
+ localStorage.removeItem('session');
+ document.getElementById('login').style.display = 'block';
+ document.getElementById('user').style.display = 'none';
+ document.getElementById('username').value = '';
+ document.getElementById('password').value = '';
+}
+ function showResult(msg) {
+ document.getElementById('result').textContent = msg;
+ }
+ window.onload = function() {
+ const session = localStorage.getItem('session');
+ if (session && sessions[session]) {
+ showUser(sessions[session].user, session);
+ }
+ };
+ </script>
+</body>
+</html> 
