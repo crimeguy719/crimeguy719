@@ -1,0 +1,24 @@
+I. Traceroute
+Bash
+# Basic trace
+traceroute google.com
+# Use ICMP (bypass firewall)
+traceroute -I google.com
+II. Ping
+Bash
+# Basic reachability check
+ping google.com
+# Send specific count of packets
+ping -c 4 google.com
+III. ifconfig
+Bash
+# Display all interfaces
+ifconfig
+# Assign temporary IP (Example)
+sudo ifconfig eth0 192.168.1.50 netmask 255.255.255.0
+IV. netstat
+Bash
+# Show all listening ports
+netstat -l
+# Show program names and PIDs (TCP/UDP)
+sudo netstat -tulpn 
