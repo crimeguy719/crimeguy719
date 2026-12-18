@@ -1,0 +1,18 @@
+import sys
+import subprocess
+if len(sys.argv) != 2:
+ print("Usage: sudo python3 nmap_multi_scan.py <target>")
+ sys.exit(1)
+target = sys.argv[1]
+scans = {
+ "SYN Scan (-sS)": ["nmap", "-sS", target],
+ "ACK Scan (-sA)": ["nmap", "-sA", target],
+ "FIN Scan (-sF)": ["nmap", "-sF", target],
+ "NULL Scan (-sN)": ["nmap", "-sN", target],
+ "XMAS Scan (-sX)": ["nmap", "-sX", target],
+}
+for scan_name, command in scans.items():
+ print("\n" + "=" * 50)
+ print(f"[+] Running {scan_name}")
+ print("=" * 50)
+ subprocess.run(command) 
