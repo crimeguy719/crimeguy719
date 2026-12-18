@@ -1,0 +1,21 @@
+cryptool --help
+Command 'cryptool' not found, but can be installed with:
+sudo snap install cryptool
+
+sudo snap install cryptool
+error: cannot perform the following tasks:
+- Download snap "gnome-3-28-1804" (198) from channel "stable" (Get
+"https://api.snapcraft.io/api/v1/snaps/download/TKv5Fm000l4XiUYJ
+W9pjWHLkCPlDbIg1_198.snap": net/http: timeout awaiting response
+headers)
+
+snap install gnome-3-28-1804
+gnome-3-28-1804 3.28.0-19-g98f9e67.98f9e67 from Canonical✓
+installed
+WARNING: There is 1 new warning. See 'snap warnings'.
+
+sudo snap install cryptool
+snap "cryptool" is already installed, see 'snap help refresh'
+Initialising Wine..
+cryptool --help
+Starting application.. 
